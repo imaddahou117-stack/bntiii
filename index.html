@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>باقة ورد</title>
-<meta name="claude:search" content="Interactive 3D bouquet of dark red roses wrapped in kraft paper with a ribbon, with two small cards. Drag or swipe to rotate it, pinch or scroll to zoom. Petals fall slowly. Looks like a digital flower gift card.">
+<meta name="claude:search" content="Interactive 3D bouquet of dark red roses under a full moon in a starry night sky, wrapped in kraft paper with a ribbon, with two small cards. Drag or swipe to rotate it, pinch or scroll to zoom. Petals fall slowly. Looks like a digital flower gift card.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap">
 <style>
@@ -11,20 +11,37 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1620;--bg2:#0c0709;--ink:#f6dadd;--soft:#b8949b;color-scheme:dark}}
 :root[data-theme="dark"]{--bg1:#2a1620;--bg2:#0c0709;--ink:#f6dadd;--soft:#b8949b;color-scheme:dark}
 html,body{height:100%;margin:0}
-body{background:radial-gradient(120% 90% at 50% 42%,var(--bg1),var(--bg2));color:var(--ink);font-family:"Aref Ruqaa","Noto Naskh Arabic",Tahoma,serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+body{background:#020104;color:#f6dadd;font-family:"Aref Ruqaa","Noto Naskh Arabic",Tahoma,serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
 #c:active{cursor:grabbing}
 h1{position:fixed;top:calc(env(safe-area-inset-top,0px) + 28px);left:0;right:0;margin:0;text-align:center;font-size:clamp(30px,7vw,52px);font-weight:700;letter-spacing:0;pointer-events:none}
-p{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);left:0;right:0;margin:0;text-align:center;font:15px/1.4 Tahoma,sans-serif;color:var(--soft);pointer-events:none;transition:opacity .8s}
+p{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);left:0;right:0;margin:0;text-align:center;font:15px/1.4 Tahoma,sans-serif;color:#b8949b;pointer-events:none;transition:opacity .8s}
 p.off{opacity:0}
 #err{display:none;position:fixed;inset:0;align-items:center;justify-content:center;font:16px Tahoma,sans-serif;text-align:center;padding:24px}
 </style>
 </head>
 <body>
+<canvas id="sky"></canvas>
 <canvas id="c"></canvas>
 <h1>هاذي ليك</h1>
 <p id="hint">دورها بصباعك</p>
 <div id="err">المتصفح ما يدعمش العرض ثلاثي الأبعاد.</div>
+<script>
+(function(){var cv=document.getElementById('sky'),c=cv.getContext('2d'),sd=7;
+function r(){sd=(sd*16807)%2147483647;return sd/2147483647}
+function draw(){var d=Math.min(window.devicePixelRatio||1,2),w=innerWidth,h=innerHeight;cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0);
+var g=c.createRadialGradient(w/2,h*.38,0,w/2,h*.38,Math.max(w,h)*.8);g.addColorStop(0,'#1a1426');g.addColorStop(.5,'#0a0812');g.addColorStop(1,'#020104');c.fillStyle=g;c.fillRect(0,0,w,h);
+sd=7;for(var i=0;i<140;i++){var x=r()*w,y=r()*h,s=r()*1.3+.3;c.globalAlpha=.25+r()*.75;c.fillStyle=r()>.85?'#ffe9b0':'#fff';c.beginPath();c.arc(x,y,s,0,6.283);c.fill()}
+c.globalAlpha=1;var mx=w/2,my=h*.36,mr=Math.min(w*.36,h*.2);
+var gl=c.createRadialGradient(mx,my,mr*.9,mx,my,mr*2);gl.addColorStop(0,'rgba(190,150,140,.28)');gl.addColorStop(1,'rgba(190,150,140,0)');c.fillStyle=gl;c.fillRect(0,0,w,h);
+c.save();c.beginPath();c.arc(mx,my,mr,0,6.283);c.clip();
+var m=c.createRadialGradient(mx-mr*.3,my-mr*.3,mr*.1,mx,my,mr);m.addColorStop(0,'#b79a8e');m.addColorStop(.7,'#8a6d68');m.addColorStop(1,'#5e4846');c.fillStyle=m;c.fillRect(mx-mr,my-mr,mr*2,mr*2);
+for(var i=0;i<7;i++){var a=r()*6.283,q=r()*mr*.7,x=mx+Math.cos(a)*q,y=my+Math.sin(a)*q,s=mr*(.14+r()*.22),b=c.createRadialGradient(x,y,0,x,y,s);b.addColorStop(0,'rgba(60,40,42,.45)');b.addColorStop(1,'rgba(60,40,42,0)');c.fillStyle=b;c.fillRect(x-s,y-s,s*2,s*2)}
+for(var i=0;i<26;i++){var a=r()*6.283,q=Math.sqrt(r())*mr*.92,x=mx+Math.cos(a)*q,y=my+Math.sin(a)*q,s=mr*(.02+r()*.06);c.strokeStyle='rgba(235,210,200,.25)';c.lineWidth=1;c.beginPath();c.arc(x,y,s,0,6.283);c.stroke();c.fillStyle='rgba(50,34,36,.25)';c.beginPath();c.arc(x+s*.15,y+s*.15,s*.9,0,6.283);c.fill()}
+var sh=c.createRadialGradient(mx,my,mr*.6,mx,my,mr);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(10,6,12,.45)');c.fillStyle=sh;c.fillRect(mx-mr,my-mr,mr*2,mr*2);c.restore()}
+draw();addEventListener('resize',draw)})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
@@ -78,13 +95,14 @@ for(var i=0;i<16;i++){var a=rr(0,6.28);while(Math.abs(Math.sin(a))>.5)a=rr(0,6.2
 var lg=new T.Group();lg.add(b);lg.position.y=MY-.3;lg.userData.t=1.0+rnd()*1.0;lg.scale.setScalar(.0001);bq.add(lg);leaves.push(lg)}
 
 // tulips
-var heads=[],RG=[],RM=[],NP=15,calM=new T.MeshStandardMaterial({color:0x2f6b34,roughness:.7});
+var heads=[],RG=[],RM=[],NP=21,calM=new T.MeshStandardMaterial({color:0x2f6b34,roughness:.7});
 (function(){for(var i=0;i<NP;i++){var t=i/(NP-1),w=.2+.2*t,hh=.26+.13*t,cup=2.2-1.5*t,fl=.1+.9*t*t,g=new T.PlaneGeometry(1,1,6,6),p=g.attributes.position;
 for(var k=0;k<p.count;k++){var u=p.getX(k),v=p.getY(k)+.5,x=u*2*w*(.55+.45*Math.sin(Math.min(1,v*1.3)*1.57)),ro=Math.pow(Math.max(0,v-.7)/.3,2);
-p.setXYZ(k,x,v*hh-.5*x*x*v,-cup*x*x*1.2+fl*v*v*hh+.09*t*ro)}
-g.computeVertexNormals();RG.push(g)}
-[.85,1,1.15].forEach(function(f){var a=[];for(var i=0;i<NP;i++){var t=i/(NP-1),c=new T.Color(0x3a040b).lerp(new T.Color(0x7c0a1c),t).multiplyScalar(f);
-a.push(new T.MeshStandardMaterial({color:c,emissive:c.clone().multiplyScalar(.15),roughness:.4,side:T.DoubleSide}))}RM.push(a)})})();
+p.setXYZ(k,x,v*hh-.5*x*x*v+.01*Math.sin(u*9+i)*v,-cup*x*x*1.2+fl*v*v*hh+.09*t*ro+.015*Math.sin(u*17+i*2)*v*v)}
+var cl=[];for(var k=0;k<p.count;k++){var vv=p.getY(k)/hh,ed=Math.abs(p.getX(k))/(w*.9),b=Math.min(1,.4+.55*vv+.15*ed);cl.push(b,b*.9,b*.9)}
+g.setAttribute('color',new T.Float32BufferAttribute(cl,3));g.computeVertexNormals();RG.push(g)}
+[.85,1,1.15].forEach(function(f){var a=[];for(var i=0;i<NP;i++){var t=i/(NP-1),c=new T.Color(0x5a0710).lerp(new T.Color(0xa00d24),t).multiplyScalar(f);
+a.push(new T.MeshPhysicalMaterial({color:c,vertexColors:true,emissive:c.clone().multiplyScalar(.12),roughness:.5,sheen:new T.Color(0x9a1228),side:T.DoubleSide}))}RM.push(a)})})();
 function rose(v){var g=new T.Group();
 for(var i=0;i<NP;i++){var t=i/(NP-1),piv=new T.Group(),m=new T.Mesh(RG[i],RM[v][i]);
 piv.rotation.y=i*2.4+v;m.position.set(0,.1-.1*t,.01+.13*t);m.rotation.x=.05+.7*Math.pow(t,1.4);piv.add(m);g.add(piv)}
@@ -119,8 +137,8 @@ addCard(tex1,4,.62,-.2,8.2);addCard(tex2,5,-.62,.2,8.8);
 if(document.fonts&&document.fonts.load){document.fonts.load('700 100px "Aref Ruqaa"','تقوى نحبك من عماد').then(function(){cardFns.forEach(function(f){f()})}).catch(function(){})}
 
 // falling petals
-var pm=new T.MeshStandardMaterial({color:0x7a0b1b,roughness:.6,side:T.DoubleSide}),pg2=new T.PlaneGeometry(.12,.17),pet=[];
-for(var i=0;i<40;i++){var m=new T.Mesh(pg2,pm);m.userData={x:rr(-2.2,2.2),z:rr(-2.2,2.2),y:rr(-2,3.4),v:rr(.22,.5),ph:rr(0,6),sp:rr(.8,2.2)};m.visible=false;scene.add(m);pet.push(m)}
+var pm=new T.MeshStandardMaterial({color:0xa3132b,emissive:0x3a0610,roughness:.5,side:T.DoubleSide}),pg2=new T.PlaneGeometry(.17,.24),pet=[];
+for(var i=0;i<85;i++){var m=new T.Mesh(pg2,pm);m.userData={x:rr(-3.4,3.4),z:rr(-2.6,2.6),y:rr(-3,4.4),v:rr(.1,.32),ph:rr(0,6),sp:rr(.8,2.2)};m.visible=false;scene.add(m);pet.push(m)}
 
 // controls
 var vx=0,vy=0,drag=false,last=[0,0],idle=0,ptrs={},pd=0,camZ=8.8,touched=false,hint=document.getElementById('hint');
@@ -150,7 +168,7 @@ var fit=cam.aspect<.75?camZ*1.0+(.75-cam.aspect)*5:camZ;cam.position.set(0,.6,fi
 if(!drag){root.rotation.y+=vx;vx*=.94;vy*=.9;root.rotation.x=clamp(root.rotation.x+vy,-.55,.7);root.rotation.x*=.995;
 idle+=dt;if(idle>(touched?3:0)&&!reduce)root.rotation.y+=dt*.3*Math.min(1,(idle-(touched?3:0))/1.5)}
 // petals
-pet.forEach(function(p){var u=p.userData;if(t<2.5)return;p.visible=true;u.y-=u.v*dt;if(u.y<-2.3){u.y=3.4;u.x=rr(-2.2,2.2);u.z=rr(-2.2,2.2)}
+pet.forEach(function(p){var u=p.userData;if(t<2.5)return;p.visible=true;u.y-=u.v*dt;if(u.y<-3.2){u.y=4.4;u.x=rr(-3.4,3.4);u.z=rr(-2.6,2.6)}
 p.position.set(u.x+Math.sin(t*.9+u.ph)*.3,u.y,u.z+Math.cos(t*.7+u.ph)*.3);p.rotation.set(t*u.sp+u.ph,t*u.sp*.7,t*u.sp*.4)});
 R.render(scene,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
